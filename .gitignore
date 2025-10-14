@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# API anahtarını gizle
+config.js
+ 
+
 # Expo
 .expo/
 dist/
