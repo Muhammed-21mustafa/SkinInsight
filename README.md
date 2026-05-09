@@ -1,173 +1,123 @@
-# 🧴 Cilt Analizi Uygulaması
+# 🧴 Skin Analysis App
 
-React Native ve Expo kullanılarak geliştirilmiş, Google AI Studio (Gemini) entegrasyonlu akıllı cilt analizi uygulaması.
+[![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
+[![Gemini](https://img.shields.io/badge/Gemini_AI-1A73E8?style=for-the-badge&logo=google&logoColor=white)](https://aistudio.google.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-## 📱 Özellikler
-
-### 🔍 Görsel Cilt Analizi
-- **Akıllı Fotoğraf Analizi**: Google Gemini AI ile cilt görsel analizi
-- **Detaylı Bulgular**: Parlama, cilt tonu, gözenekler, çizgiler gibi görsel belirtiler
-- **Şiddet Seviyeleri**: Her bulgu için hafif, orta, şiddetli sınıflandırması
-- **Cilt Tipi Tahmini**: Görsel belirtilere dayalı cilt tipi analizi
-
-### 💡 Kişiselleştirilmiş Öneriler
-- **Odaklanılacak Alanlar**: Öncelikli bakım bölgeleri
-- **İçerik Önerileri**: Spesifik aktif maddeler ve amaçları
-- **Bilimsel Temelli**: Dermatoloji prensiplerine dayalı öneriler
-
-### 📤 Paylaşım ve Kullanım
-- **Sonuç Paylaşımı**: Analiz sonuçlarını sosyal medyada paylaşma
-- **Kaydırılabilir Arayüz**: Uzun analiz sonuçları için kaydırma desteği
-- **Responsive Tasarım**: Tüm ekran boyutlarına uyumlu
-
-## 🛠️ Teknolojiler
-
-- **React Native**: Mobil uygulama geliştirme
-- **Expo**: Geliştirme ve dağıtım platformu
-- **Google AI Studio**: Gemini Pro Vision API entegrasyonu
-- **Expo Image Picker**: Fotoğraf seçme ve çekme
-- **React Native View Shot**: Sonuç ekranı görüntüleme
-- **Expo Sharing**: Sonuç paylaşımı
-
-## 📦 Kurulum
-
-### Gereksinimler
-- Node.js (v16 veya üzeri)
-- npm veya yarn
-- Expo CLI
-- Android Studio (Android geliştirme için)
-- Xcode (iOS geliştirme için)
-
-### Adım Adım Kurulum
-
-1. **Projeyi klonlayın**
-```bash
-git clone <repository-url>
-cd cilt-analizi-app
-```
-
-2. **Bağımlılıkları yükleyin**
-```bash
-npm install
-```
-
-3. **Google AI Studio API Anahtarı**
-   - [Google AI Studio](https://aistudio.google.com/) hesabı oluşturun
-   - API anahtarı alın
-   - `config.js` dosyasındaki `GOOGLE_AI_STUDIO_API_KEY` değerini güncelleyin
-
-4. **Uygulamayı başlatın**
-```bash
-npx expo start
-```
-
-## ⚙️ Konfigürasyon
-
-### API Anahtarı Ayarlama
-`config.js` dosyasını düzenleyin:
-
-```javascript
-// config.js
-export const GOOGLE_AI_STUDIO_API_KEY = 'YOUR_API_KEY_HERE';
-```
-
-### Gerekli İzinler
-Uygulama aşağıdaki izinleri gerektirir:
-- **Kamera**: Fotoğraf çekme
-- **Galeri**: Fotoğraf seçme
-- **Depolama**: Geçici dosya kaydetme
-
-## 🚀 Kullanım
-
-### 1. Fotoğraf Yükleme
-- **Kamera**: "Fotoğraf Çek" butonu ile yeni fotoğraf çekin
-- **Galeri**: "Galeriden Yükle" butonu ile mevcut fotoğraf seçin
-
-### 2. Analiz Süreci
-- Fotoğraf yüklendikten sonra otomatik analiz başlar
-- Google Gemini AI fotoğrafı analiz eder
-- Analiz süreci 10-30 saniye sürebilir
-
-### 3. Sonuçları İnceleme
-- **Tahmini Cilt Tipi**: AI'nın cilt tipi tahmini
-- **Görsel Analiz**: Detaylı bulgular ve şiddet seviyeleri
-- **Odaklanılacak Alanlar**: Öncelikli bakım bölgeleri
-- **İçerik Önerileri**: Spesifik aktif maddeler
-
-### 4. Paylaşım
-- "Sonucu Paylaş" butonu ile sonuçları sosyal medyada paylaşın
-- "Yeni Analiz Yap" butonu ile yeni fotoğraf analizi yapın
-
-## 📱 Desteklenen Platformlar
-
-- ✅ **Android** (API 21+)
-- ✅ **iOS** (iOS 11+)
-- ✅ **Web** (Sınırlı özellikler)
-
-## 🔧 Geliştirme
-
-### Proje Yapısı
-```
-cilt-analizi-app/
-├── App.js              # Ana uygulama bileşeni
-├── config.js           # API anahtarları ve konfigürasyon
-├── package.json        # Proje bağımlılıkları
-├── app.json           # Expo konfigürasyonu
-├── assets/            # Uygulama görselleri
-└── README.md          # Bu dosya
-```
-
-### Önemli Fonksiyonlar
-
-#### `analyzeImageWithGoogleAIStudio(imageUri)`
-- Google Gemini API ile görsel analiz
-- Base64 görüntü dönüştürme
-- JSON formatında sonuç döndürme
-
-#### `handleImage(uri)`
-- Fotoğraf işleme ve analiz başlatma
-- Loading state yönetimi
-- Hata kontrolü
-
-#### `shareResult()`
-- Analiz sonucunu görüntü olarak paylaşma
-- Expo Sharing entegrasyonu
-
-## 🐛 Bilinen Sorunlar
-
-- **API Limitleri**: Google AI Studio ücretsiz kullanım limitleri
-- **İnternet Bağlantısı**: Analiz için aktif internet bağlantısı gerekli
-- **Fotoğraf Kalitesi**: Düşük kaliteli fotoğraflar analiz doğruluğunu etkileyebilir
-
-## 🔒 Gizlilik ve Güvenlik
-
-- **Yerel İşleme**: Fotoğraflar cihazda işlenir
-- **API Güvenliği**: Google AI Studio güvenli API kullanır
-- **Veri Saklama**: Fotoğraflar geçici olarak saklanır
-- **Tıbbi Uyarı**: Analiz sonuçları tıbbi teşhis değildir
-
-## 📄 Lisans
-
-Bu proje MIT lisansı altında lisanslanmıştır.
-
-## 🤝 Katkıda Bulunma
-
-1. Fork yapın
-2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
-3. Değişikliklerinizi commit edin (`git commit -m 'Add amazing feature'`)
-4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
-5. Pull Request oluşturun
-
-## 📞 İletişim
-
-Sorularınız için issue açabilir veya iletişime geçebilirsiniz.
-
-## 🙏 Teşekkürler
-
-- Google AI Studio ekibine Gemini API için
-- Expo ekibine harika geliştirme platformu için
-- React Native topluluğuna
+A smart skin analysis application developed using **React Native** and **Expo**, integrated with **Google AI Studio (Gemini Pro Vision)**. It analyzes photos uploaded or taken by users to provide skin type estimation and personalized skincare recommendations.
 
 ---
 
-**⚠️ Önemli Not**: Bu uygulama eğitim ve bilgilendirme amaçlıdır. Ciddi cilt sorunları için mutlaka bir dermatoloğa danışınız.
+## 📱 Features
+
+### 🔍 Smart Visual Skin Analysis
+*   **Advanced AI:** Detailed skin analysis from photos using the Google Gemini API.
+*   **Detailed Findings:** Detection of visual signs such as shine, uneven skin tone, visible pores, and fine lines.
+*   **Severity Levels:** Classification of each finding as *Mild*, *Moderate*, or *Severe*.
+*   **Skin Type Estimation:** Determination of the dominant skin type based on analyzed data.
+
+### 💡 Personalized Care Recommendations
+*   **Areas to Focus On:** Priority care regions that your skin needs the most.
+*   **Active Ingredient Suggestions:** Specific active ingredients (e.g., Salicylic Acid, Niacinamide) for your skin concerns and their purposes.
+*   **Scientific Approach:** Logical guidance based on basic dermatology principles.
+
+### 📤 Ease of Use and Sharing
+*   **Social Sharing:** Share analysis results visually on social media or messaging apps with a single click.
+*   **Responsive Design:** A modern and user-friendly interface that works flawlessly on both iOS and Android devices.
+*   **Scroll Support:** Optimized view to easily examine long and detailed analysis results.
+
+---
+
+## 🛠️ Technologies and Libraries
+
+*   **Core:** React Native & Expo
+*   **Artificial Intelligence:** Google AI Studio (Gemini API)
+*   **Media:** `expo-image-picker` (Taking photos and selecting from gallery)
+*   **Sharing:** `react-native-view-shot` (Capturing screenshots) & `expo-sharing` (File sharing)
+*   **Design:** Vanilla React Native StyleSheet (Custom premium design)
+
+---
+
+## 📦 Installation and Running
+
+### Prerequisites
+*   **Node.js** (v16 or higher)
+*   **npm** or **yarn**
+*   **Expo Go** app on your phone to test physically (available on App Store or Play Store)
+
+### Step-by-Step Installation
+
+1.  **Clone the Project:**
+    ```bash
+    git clone <repository-url>
+    cd cilt-analizi-app
+    ```
+
+2.  **Install Dependencies:**
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  **Configure API Key:**
+    *   Get a free API key from [Google AI Studio](https://aistudio.google.com/).
+    *   Create a `.env` file in the project root directory.
+    *   Add your API key to the `.env` file with the following variable name:
+        ```env
+        EXPO_PUBLIC_GOOGLE_AI_STUDIO_API_KEY=YOUR_API_KEY_HERE
+        ```
+    *   *Note: Since the `.env` file is in `.gitignore`, your key will not be uploaded to GitHub.*
+
+4.  **Start the Application:**
+    ```bash
+    npx expo start
+    ```
+
+5.  **Test on Device:**
+    *   You can test the application live by scanning the **QR code** displayed in the terminal with your phone's camera (iOS) or the Expo Go app (Android).
+
+---
+
+## ⚙️ Project Structure
+
+```text
+cilt-analizi-app/
+├── .expo/                # Expo cache files
+├── assets/               # App icons and images
+├── App.js                # Main application component (All logic and design here)
+├── config.js             # API key configuration (Ignored by Git)
+├── app.json              # Expo configuration file
+├── package.json          # Dependencies and scripts
+└── README.md             # This file
+```
+
+---
+
+## 🔒 Security and Privacy
+
+*   **Data Security:** Uploaded photos are not stored permanently on any server; they are processed instantly for analysis only.
+*   **API Security:** Your API key is hidden in the application's source code and protected by `.gitignore`.
+
+---
+
+## ⚠️ Important Medical Disclaimer
+
+This application is for **educational and informational purposes only**. The analysis and recommendations provided by the application **do not constitute a medical diagnosis or treatment advice**. For serious skin problems or conditions requiring treatment, please consult a specialist **dermatologist**.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT](https://opensource.org/licenses/MIT) License.
+
+---
+
+## 🤝 Contributing
+
+1.  Fork this repository.
+2.  Create a new feature branch (`git checkout -b feature/amazing-feature`).
+3.  Commit your changes (`git commit -m 'Add amazing feature'`).
+4.  Push to the branch (`git push origin feature/amazing-feature`).
+5.  Open a Pull Request.
